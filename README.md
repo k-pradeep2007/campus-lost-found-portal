@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Campus Lost and Found Portal
 
 A full-stack campus lost and found application built with HTML, CSS, JavaScript, Node.js, Express, MongoDB and Postman.
@@ -65,3 +66,6 @@ Import `postman/Campus-Lost-Found.postman_collection.json`. Login first and copy
 
 ## Academic note
 Review and understand all code, customize the interface and report to your institution's prescribed format, test every workflow, and disclose AI assistance according to your instructor's rules. This starter is not a substitute for your own understanding or required individual viva.
+=======
+# Campus-Lost-and-Found-Portal-project
+>>>>>>> 34c3865c15398a43bb46e63e3afc7abced176234
