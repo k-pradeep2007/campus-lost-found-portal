@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Campus Lost and Found API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "claimId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test Student\",\"email\":\"test.student@example.com\",\"password\":\"Student123!\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"aarav@example.com\",\"password\":\"Student123!\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Get all items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Get my items (authorized)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/items/mine"
+      }
+    },
+    {
+      "name": "Create item (authorized)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "itemName",
+              "value": "Test ID Card",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Documents",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Blue card with test details",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "Library",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "2026-11-29",
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "value": "Lost",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Invalid item request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Unauthorized protected endpoint",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/mine"
+      }
+    },
+    {
+      "name": "Get claims submitted by me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/claims/my"
+      }
+    },
+    {
+      "name": "Admin stats (admin token required)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/stats"
+      }
+    },
+    {
+      "name": "Update item (owner/admin token; set itemId)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\":\"Updated description from Postman\"}"
+        },
+        "url": "{{baseUrl}}/api/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "Submit claim (set itemId; use a different student's token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"itemId\":\"{{itemId}}\",\"message\":\"I can identify this item and provide proof of ownership.\"}"
+        },
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "Review claim (admin or item owner; set claimId)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Approved\"}"
+        },
+        "url": "{{baseUrl}}/api/claims/{{claimId}}/status"
+      }
+    }
+  ]
+}
